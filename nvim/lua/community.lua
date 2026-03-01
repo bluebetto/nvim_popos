@@ -18,5 +18,8 @@ return {
   { import = "astrocommunity.snippet.nvim-snippets" },
   { import = "astrocommunity.pack.tailwindcss" },
   { import = "astrocommunity.pack.python-ruff" },
+  { import = "astrocommunity.pack.dart" },
+  { import = "astrocommunity.pack.angular" },
+  { import = "astrocommunity.markdown-and-latex.render-markdown-nvim" },
   -- import/override with your plugins folder
 }

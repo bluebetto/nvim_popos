@@ -46,6 +46,7 @@ return {
         },
       },
       picker = {
+        ui_select = true,
         exclude = {
           ".git",
           "node_modules",

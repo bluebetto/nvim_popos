@@ -1,7 +1,7 @@
-local function has_words_before()
-  local line, col = unpack(vim.api.nvim_win_get_cursor(0))
-  return col ~= 0 and vim.api.nvim_buf_get_lines(0, line - 1, line, true)[1]:sub(col, col):match "%s" == nil
-end
+-- local function has_words_before()
+--   local line, col = unpack(vim.api.nvim_win_get_cursor(0))
+--   return col ~= 0 and vim.api.nvim_buf_get_lines(0, line - 1, line, true)[1]:sub(col, col):match "%s" == nil
+-- end
 
 local function copilot_action(action)
   local copilot = require "copilot.suggestion"
@@ -19,7 +19,10 @@ return {
   optional = false,
   config = function()
     require("blink.cmp").setup {
+      signature = { enabled = true, window = { show_documentation = true, treesitter_highlighting = true } },
+      completion = { documentation = { auto_show = true, auto_show_delay_ms = 1000 } },
       fuzzy = { implementation = "prefer_rust_with_warning" },
+      snippets = { preset = "luasnip" },
       sources = {
         default = { "lsp", "easy-dotnet", "path", "snippets" },
         providers = {
@@ -79,7 +82,7 @@ return {
       vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<Tab>", true, false, true), "n", true)
     end, { noremap = true, silent = true })
 
-    vim.api.nvim_notify("[Blink] Shortcut enabled", vim.log.levels.INFO, {})
+    -- vim.api.nvim_notify("[Blink] Shortcut enabled", vim.log.levels.INFO, {})
   end,
 }
 -- return {

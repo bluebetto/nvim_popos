@@ -1,6 +1,6 @@
 return {
   "nvim-lualine/lualine.nvim",
-  dependencies = { "nvim-tree/nvim-web-devicons" },
+  dependencies = { "nvim-tree/nvim-web-devicons", "yavorski/lualine-macro-recording.nvim" },
   config = function()
     local lualine = require "lualine"
     local lazy_status = require "lazy.status" -- to configure lazy pending updates count
@@ -68,6 +68,7 @@ return {
           { "filetype" },
         },
         lualine_a = { "mode", job_indicator },
+        lualine_c = { "macro_recording", "%S" },
       },
     }
   end,
